@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import './App.css'
+import { useFetch } from './hooks/useFetch';
 
 const url = "http://localhost:3000/products";
 
@@ -8,15 +9,8 @@ function App() {
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
 
-  // 1 - resgatando dados
-  useEffect(() => {
-    async function fetchData() {
-      const response = await fetch(url);
-      const data = await response.json();
-      setProducts(data);
-    }
-    fetchData();
-  }, []);
+  // 4 - custom hook e 5 - refactor post
+  const { data: items } = useFetch(url);
 
   // 2 - Adicionando dados com React
   const handleSubmit = async (e) => {
@@ -48,7 +42,7 @@ function App() {
       <div className="App">
         <h1>Requisições HTTP com React</h1>
         <ul>
-          {products.map((product) => (
+          {items && items.map((product) => (
             <li key={product.id}>
               {product.name} - R$: {Number(product.price).toFixed(2)}</li>
           ))}

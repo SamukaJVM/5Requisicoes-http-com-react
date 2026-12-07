@@ -29,6 +29,11 @@
       "name": "Guarda Sol",
       "price": 20.7,
       "id": "tyFQRQLkLgU"
+    },
+    {
+      "name": "Tênis Olimpkus",
+      "price": 200.9,
+      "id": "eAKDmR8AYlQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
