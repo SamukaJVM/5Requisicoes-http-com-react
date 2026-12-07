@@ -24,6 +24,11 @@
       "name": "Guarda Chuvas",
       "price": 30.6,
       "id": "xY6EPYgIdac"
+    },
+    {
+      "name": "Guarda Sol",
+      "price": 20.7,
+      "id": "tyFQRQLkLgU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
