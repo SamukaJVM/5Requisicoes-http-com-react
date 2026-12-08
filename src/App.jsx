@@ -9,7 +9,7 @@ function App() {
   const [price, setPrice] = useState("");
 
   // 4 - custom hook
-  const { data: items, httpConfig, loading } = useFetch(url);
+  const { data: items, httpConfig, loading, error } = useFetch(url);
 
   // 2 - Adicionando dados com React
   const handleSubmit = async (e) => {
@@ -31,9 +31,10 @@ function App() {
     <>
       <div className="App">
         <h1>Requisições HTTP com React</h1>
+        {/* 6 - estado de loading */}
+        {loading && <p>Carregando dados...</p>}
+        {error && <p>{error}</p>}
         <ul>
-          {/* 6 - estado de loading */}
-          {loading && <p>Carregando dados...</p>}
           {items && items.map((product) => (
             <li key={product.id}>
               {product.name} - R$: {Number(product.price).toFixed(2)}</li>

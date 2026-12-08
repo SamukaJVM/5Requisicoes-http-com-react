@@ -12,6 +12,9 @@ export const useFetch = (url) => {
     // 6 - estado de loading
     const [loading, setLoading] = useState(false);
 
+    // 8 - tratando erros
+    const [error, setError] = useState(false);
+
     const httpConfig = (data, method) => {
         if (method === "POST") {
             setConfig({
@@ -26,11 +29,16 @@ export const useFetch = (url) => {
     };
 
     useEffect(() => {
-        setLoading(true);
         const fetchData = async () => {
-            const res = await fetch(url);
-            const json = await res.json();
-            setData(json);
+            setLoading(true);
+            try {
+                const res = await fetch(url);
+                const json = await res.json();
+                setData(json);
+            } catch (error) {
+                console.log(error.message);
+                setError("Houve algum erro ao carregar os dados!");
+            }
             setLoading(false);
         };
         fetchData();
@@ -48,5 +56,5 @@ export const useFetch = (url) => {
         httpRequest();
     }, [config, method, url]);
 
-    return { data, httpConfig, loading };
+    return { data, httpConfig, loading, error };
 }
